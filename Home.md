@@ -40,10 +40,10 @@ dble是[上海爱可生信息技术股份有限公司](http://www.actionsky.com/
 
 + **分布式事务支持** 使用两阶段提交的分布式事务。您可以为了性能选择普通模式或者为了数据安全采用XA模式。当然，XA模式依赖于MySQL-5.7的XA Transaction，MySQL节点的高可用性和数据的可靠性。
 
-## dble 由来
+## dble由来
  
  + dble 是基于开源项目MyCat的，在此对于MyCat的贡献者们致以由衷的感谢。
  + 对我们来说，专注于MySQL是一个更好的选择。 所以我们取消了对其他数据库的支持，对兼容性，复杂查询和分布式事务的行为进行了深入的改进/优化。 当然，还修复了一些bugs。详情可见[dble对MyCat做的改进](https://github.com/actiontech/dble/wiki/dble对MyCat做的增强)
  
-## dble 内部架构
+## dble内部架构
 ![](https://github.com/actiontech/dble/raw/master/docs/architecture.PNG)
