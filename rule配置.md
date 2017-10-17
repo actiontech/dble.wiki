@@ -99,9 +99,12 @@ defaultNode：即不在枚举范围内的拆分值（比如非数字类型）的
 patternValue：模长度.  
 
 <h2>配置举例</h2>
-<pre>
-&lt;?xml version="1.0" encoding="UTF-8"?>
-&lt;!-- - - Licensed under the Apache License, Version 2.0 (the "License"); 
+
+例如:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- - - Licensed under the Apache License, Version 2.0 (the "License"); 
 	- you may not use this file except in compliance with the License. - You 
 	may obtain a copy of the License at - - http://www.apache.org/licenses/LICENSE-2.0 
 	- - Unless required by applicable law or agreed to in writing, software - 
@@ -109,139 +112,155 @@ patternValue：模长度.
 	WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. - See the 
 	License for the specific language governing permissions and - limitations 
 	under the License. -->
-&lt;!DOCTYPE dble:rule SYSTEM "rule.dtd">
-&lt;dble:rule xmlns:dble="http://dble.cloud/">
-    &lt;tableRule name="sharding-by-enum">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>enum&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+<!DOCTYPE dble:rule SYSTEM "rule.dtd">
+<dble:rule xmlns:dble="http://dble.cloud/">
+    <tableRule name="sharding-by-enum">
+        <rule>
+            <columns>id</columns>
+            <algorithm>enum</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-range">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>rangeLong&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-range">
+        <rule>
+            <columns>id</columns>
+            <algorithm>rangeLong</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-hash">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>hashLong&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-hash">
+        <rule>
+            <columns>id</columns>
+            <algorithm>hashLong</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-hash2">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>hashLong2&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-hash2">
+        <rule>
+            <columns>id</columns>
+            <algorithm>hashLong2</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-mod">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>hashmod&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-hash3">
+        <rule>
+            <columns>id</columns>
+            <algorithm>hashLong3</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-hash-str">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>hashString&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-mod">
+        <rule>
+            <columns>id</columns>
+            <algorithm>hashmod</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-date">
-        &lt;rule>
-            &lt;columns>calldate&lt;/columns>
-            &lt;algorithm>partbydate&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-hash-str">
+        <rule>
+            <columns>id</columns>
+            <algorithm>hashString</algorithm>
+        </rule>
+    </tableRule>
 
-    &lt;tableRule name="sharding-by-pattern">
-        &lt;rule>
-            &lt;columns>id&lt;/columns>
-            &lt;algorithm>pattern&lt;/algorithm>
-        &lt;/rule>
-    &lt;/tableRule>
+    <tableRule name="sharding-by-date">
+        <rule>
+            <columns>calldate</columns>
+            <algorithm>partbydate</algorithm>
+        </rule>
+    </tableRule>
+
+    <tableRule name="sharding-by-pattern">
+        <rule>
+            <columns>id</columns>
+            <algorithm>pattern</algorithm>
+        </rule>
+    </tableRule>
 
 
     <!-- enum partition -->
-    &lt;function name="enum"
+    <function name="enum"
               class="Enum">
-        &lt;property name="mapFile">partition-hash-int.txt&lt;/property>
-        &lt;property name="defaultNode">0&lt;/property><!--the default is -1,means unexpected value will report error-->
-        &lt;property name="type">0&lt;/property><!--0 means key is a number, 1 means key is a string-->
-    &lt;/function>
+        <property name="mapFile">partition-hash-int.txt</property>
+        <property name="defaultNode">0</property><!--the default is -1,means unexpected value will report error-->
+        <property name="type">0</property><!--0 means key is a number, 1 means key is a string-->
+    </function>
 
     <!-- number range partition -->
-    &lt;function name="rangeLong"
+    <function name="rangeLong"
               class="NumberRange">
-        &lt;property name="mapFile">autopartition-long.txt&lt;/property>
-        &lt;property name="defaultNode">0&lt;/property><!--he default is -1,means unexpected value will report error-->
-    &lt;/function>
+        <property name="mapFile">autopartition-long.txt</property>
+        <property name="defaultNode">0</property><!--he default is -1,means unexpected value will report error-->
+    </function>
 
     <!-- Hash partition,when partitionLength=1, it is a mod partition-->
     <!--MAX(sum(count*length[i]) must not more then 2880-->
-    &lt;function name="hashLong" class="Hash">
-        &lt;property name="partitionCount">8&lt;/property>
-        &lt;property name="partitionLength">128&lt;/property>
-        <!-- &lt;property name="partitionCount">2,3&lt;/property>
-        &lt;property name="partitionLength">4,5&lt;/property>-->
-    &lt;/function>
+    <function name="hashLong" class="Hash">
+        <property name="partitionCount">8</property>
+        <property name="partitionLength">128</property>
+        <!-- <property name="partitionCount">2,3</property>
+        <property name="partitionLength">4,5</property>-->
+    </function>
 
     <!-- Hash partition,when partitionLength=1, it is a mod partition-->
     <!--MAX(sum(count*length[i]) must not more then 2880-->
-    &lt;function name="hashLong2" class="Hash">
-        &lt;property name="partitionCount">2&lt;/property>
-        &lt;property name="partitionLength">512&lt;/property>
-        <!-- &lt;property name="partitionCount">2,3&lt;/property>
-        &lt;property name="partitionLength">4,5&lt;/property>-->
-    &lt;/function>
+    <function name="hashLong2" class="Hash">
+        <property name="partitionCount">2</property>
+        <property name="partitionLength">512</property>
+        <!-- <property name="partitionCount">2,3</property>
+        <property name="partitionLength">4,5</property>-->
+    </function>
+
+    <!-- Hash partition,when partitionLength=1, it is a mod partition-->
+    <!--MAX(sum(count*length[i]) must not more then 2880-->
+    <function name="hashLong3" class="Hash">
+        <property name="partitionCount">2,1</property>
+        <property name="partitionLength">256,512</property>
+        <!-- <property name="partitionCount">2,3</property>
+        <property name="partitionLength">4,5</property>-->
+    </function>
 
     <!-- eg:  mod 4 -->
-    &lt;function name="hashmod" class="Hash">
-        &lt;property name="partitionCount">4&lt;/property>
-        &lt;property name="partitionLength">1&lt;/property>
-    &lt;/function>
+    <function name="hashmod" class="Hash">
+        <property name="partitionCount">4</property>
+        <property name="partitionLength">1</property>
+    </function>
 
     <!-- Hash partition for string-->
-    &lt;function name="hashString" class="StringHash">
-        &lt;property name="partitionCount">8&lt;/property>
-        &lt;property name="partitionLength">128&lt;/property>
-        &lt;property name="hashSlice">0:2&lt;/property>
-        <!--<property name="hashSlice">-4:0&lt;/property> -->
-    &lt;/function>
+    <function name="hashString" class="StringHash">
+        <property name="partitionCount">8</property>
+        <property name="partitionLength">128</property>
+        <property name="hashSlice">0:2</property>
+        <!--<property name="hashSlice">-4:0</property> -->
+    </function>
 
-    &lt;!-- date partition -->
-    &lt;!-- 4 case:
-    1.set sEndDate and defaultNode: input &lt;sBeginDate ,router to defaultNode; input>sEndDate ,mod the period
-    2.set sEndDate, but no defaultNode:input &lt;sBeginDate report error; input>sEndDate ,mod the period
-    3.set defaultNode without sEndDate: input &lt;sBeginDate router to defaultNode;input>sBeginDate + (node size)*sPartionDay-1 will report error(expected is defaultNode,but can't control now)
-    4.sEndDate and defaultNode are all not set: input &lt;sBeginDate report error;input>sBeginDate + (node size)*sPartionDay-1 will report error
+    <!-- date partition -->
+    <!-- 4 case:
+    1.set sEndDate and defaultNode: input <sBeginDate ,router to defaultNode; input>sEndDate ,mod the period
+    2.set sEndDate, but no defaultNode:input <sBeginDate report error; input>sEndDate ,mod the period
+    3.set defaultNode without sEndDate: input <sBeginDate router to defaultNode;input>sBeginDate + (node size)*sPartionDay-1 will report error(expected is defaultNode,but can't control now)
+    4.sEndDate and defaultNode are all not set: input <sBeginDate report error;input>sBeginDate + (node size)*sPartionDay-1 will report error
      -->
-    &lt;function name="partbydate"
+    <function name="partbydate"
               class="Date">
-        &lt;property name="dateFormat">yyyy-MM-dd&lt;/property>
-        &lt;property name="sBeginDate">2015-01-01&lt;/property>
-        &lt;property name="sEndDate">2015-01-31
-        &lt;/property> <!--if not set sEndDate,then in fact ,the sEndDate = sBeginDate+ (node size)*sPartionDay-1 -->
-        &lt;property name="sPartionDay">10&lt;/property>
-        &lt;property name="defaultNode">0&lt;/property><!--the default is -1-->
-    &lt;/function>
+        <property name="dateFormat">yyyy-MM-dd</property>
+        <property name="sBeginDate">2015-01-01</property>
+        <property name="sEndDate">2015-01-31
+        </property> <!--if not set sEndDate,then in fact ,the sEndDate = sBeginDate+ (node size)*sPartionDay-1 -->
+        <property name="sPartionDay">10</property>
+        <property name="defaultNode">0</property><!--the default is -1-->
+    </function>
 
     <!-- pattern partition -->
     <!--mapFile must contains all value of 0~patternValue-1,key and value must be Continuous increase-->
-    &lt;function name="pattern"
+    <function name="pattern"
               class="PatternRange">
-        &lt;property name="mapFile">partition-pattern.txt&lt;/property>
-        &lt;property name="patternValue">1024&lt;/property>
-        &lt;property name="defaultNode">0&lt;/property><!--contains string which is not number,router to default node-->
-    &lt;/function>
+        <property name="mapFile">partition-pattern.txt</property>
+        <property name="patternValue">1024</property>
+        <property name="defaultNode">0</property><!--contains string which is not number,router to default node-->
+    </function>
 
 
-&lt;/dble:rule>
+</dble:rule>
 
-</pre>
+```
