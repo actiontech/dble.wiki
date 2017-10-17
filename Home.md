@@ -23,6 +23,7 @@
  + [事务](https://github.com/actiontech/dble/wiki/事务) 
  + [注解的使用](https://github.com/actiontech/dble/wiki/注解的使用)
  + [存储过程开发及限制说明](https://github.com/actiontech/dble/wiki/存储过程)
+ + [dble连接Demo](https://github.com/actiontech/dble/wiki/dble连接Demo)
 
 ## dble简介
 dble是[上海爱可生信息技术股份有限公司](http://www.actionsky.com/)基于mysql的高可扩展性的分布式中间件，存在以下几个优势特性：
