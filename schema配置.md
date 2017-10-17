@@ -91,50 +91,53 @@
 |childTable|可以出现嵌套模式的父子表|是|空|作为这个子表的子表存在的表格配置信息|
 
 <h2>配置实例</h2>
+例如：
+```
+<?xml version="1.0"?>
+<!DOCTYPE dble:schema SYSTEM "schema.dtd">
+<dble:schema xmlns:dble="http://dble.cloud/">
 
-<pre>&lt;?xml version="1.0"?>
-&lt;!DOCTYPE dble:schema SYSTEM "schema.dtd">
-&lt;dble:schema xmlns:dble="http://dble.cloud/">
+    <schema name="TESTDB">
+        <!-- auto sharding by id (long) -->
+        <table name="travelrecord" dataNode="dn1,dn2" rule="sharding-by-hash2"/>
 
-    &lt;schema name="TESTDB">
-        &lt;!-- auto sharding by id (long) -->
-        &lt;table name="travelrecord" dataNode="dn1,dn2" rule="sharding-by-hash2"/>
-
-        &lt;!-- global table is auto cloned to all defined data nodes ,so can join
+        <!-- global table is auto cloned to all defined data nodes ,so can join
             with any table whose sharding node is in the same data node -->
-        &lt;table name="company" primaryKey="ID" type="global" dataNode="dn1,dn2,dn3,dn4"/>
-        &lt;table name="goods" primaryKey="ID" type="global" dataNode="dn1,dn2"/>
-        &lt;!-- random sharding using mod sharind rule -->
-        &lt;table name="hotnews" primaryKey="ID" autoIncrement="true" dataNode="dn1,dn2,dn3,dn4"
+        <table name="company" primaryKey="ID" type="global" dataNode="dn1,dn2,dn3,dn4"/>
+        <table name="goods" primaryKey="ID" type="global" dataNode="dn1,dn2"/>
+        <!-- random sharding using mod sharind rule -->
+        <table name="hotnews" primaryKey="ID" autoIncrement="true" dataNode="dn1,dn2,dn3,dn4"
                rule="sharding-by-mod"/>
-        &lt;table name="customer" primaryKey="ID" dataNode="dn1,dn2"
+        <table name="customer" primaryKey="ID" dataNode="dn1,dn2"
                rule="sharding-by-mod">
-            &lt;childTable name="orders" primaryKey="ID" joinKey="customer_id"
+            <childTable name="orders" primaryKey="ID" joinKey="customer_id"
                         parentKey="id">
-                &lt;childTable name="order_items" joinKey="order_id"
+                <childTable name="order_items" joinKey="order_id"
                             parentKey="id"/>
-            &lt;/childTable>
-            &lt;childTable name="customer_addr" primaryKey="ID" joinKey="customer_id"
+            </childTable>
+            <childTable name="customer_addr" primaryKey="ID" joinKey="customer_id"
                         parentKey="id"/>
-        &lt;/table>
-    &lt;/schema>
-    &lt;!-- &lt;dataNode name="dn1$0-743" dataHost="localhost1" database="db$0-743"
+        </table>
+    </schema>
+    <!-- <dataNode name="dn1$0-743" dataHost="localhost1" database="db$0-743"
         /> -->
-    &lt;dataNode name="dn1" dataHost="localhost1" database="db1"/>
-    &lt;dataNode name="dn2" dataHost="localhost1" database="db2"/>
-    &lt;dataNode name="dn3" dataHost="localhost1" database="db3"/>
-    &lt;dataNode name="dn4" dataHost="localhost1" database="db4"/>
-    &lt;dataHost name="localhost1" maxCon="1000" minCon="10" balance="0"
+    <dataNode name="dn1" dataHost="localhost1" database="db1"/>
+    <dataNode name="dn2" dataHost="localhost1" database="db2"/>
+    <dataNode name="dn3" dataHost="localhost1" database="db3"/>
+    <dataNode name="dn4" dataHost="localhost1" database="db4"/>
+    <dataHost name="localhost1" maxCon="1000" minCon="10" balance="0"
               writeType="0" switchType="1" slaveThreshold="100">
-        &lt;heartbeat>select user()</heartbeat>
-        &lt;!-- can have multi write hosts -->
-        &lt;writeHost host="hostM1" url="localhost:3306" user="root"
+        <heartbeat>select user()</heartbeat>
+        <!-- can have multi write hosts -->
+        <writeHost host="hostM1" url="localhost:3306" user="root"
                    password="123456">
-            &lt;!-- can have multi read hosts -->
-            &lt;readHost host="hostS2" url="192.168.1.200:3306" user="root" password="xxx"/>
-        &lt;/writeHost>
-        &lt;writeHost host="hostS1" url="localhost:3316" user="root"
+            <!-- can have multi read hosts -->
+            <readHost host="hostS2" url="192.168.1.200:3306" user="root" password="xxx"/>
+        </writeHost>
+        <writeHost host="hostS1" url="localhost:3316" user="root"
                    password="123456"/>
-        &lt;!-- &lt;writeHost host="hostM2" url="localhost:3316" user="root" password="123456"/> -->
-    &lt;/dataHost>
-&lt;/dble:schema></pre>
+        <!-- <writeHost host="hostM2" url="localhost:3316" user="root" password="123456"/> -->
+    </dataHost>
+</dble:schema>
+```
+ 
