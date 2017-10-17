@@ -60,4 +60,4 @@ show full tables;
 ```   
  + 您可以使用以下命令登录到dble的管理端口进行dble服务状态的查看和管理,默认密码654321
    mysql -p -P8066 -h 127.0.0.1 -u manager  
-  详细的管理命令可以查询[(管理命令文档)](https://github.com/actiontech/dble/wiki/管理命令文档)
+  详细的管理命令可以查询[管理命令文档](https://github.com/actiontech/dble/wiki/管理命令文档)
