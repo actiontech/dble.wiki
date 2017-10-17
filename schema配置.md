@@ -92,7 +92,8 @@
 
 <h2>配置实例</h2>
 例如：
-```
+
+```  
 <?xml version="1.0"?>
 <!DOCTYPE dble:schema SYSTEM "schema.dtd">
 <dble:schema xmlns:dble="http://dble.cloud/">
