@@ -129,7 +129,9 @@ public class NewsManager {
 dble虽然支持Hibernate但不建议使用Hibernate，因为Hibernate无法控制SQL的生成，无法做到对查询SQL的优化，大数量下可能会出现性能问题。   
 <h2>JDBC</h2>
 利用JDBC连接dble时，连接方式与MySQL相同。下面是一个简单示例：
-<pre>package com.actiontech.test;
+
+```  
+package com.actiontech.test;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -268,4 +270,4 @@ public class SingleMixEngine {
   }
 }
 
-</pre>
+```  
