@@ -39,7 +39,7 @@ cp server_template.xml server.xml
 ``` 
  + 在本例中替换之后对应的部分因为
 ```  
-writeHost host="hostM1" url="localhost:3306" user="test" password="testPsw"/>
+<writeHost host="hostM1" url="localhost:3306" user="test" password="testPsw"/>
 ```
 
 ## 启动并连接
