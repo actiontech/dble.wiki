@@ -1,20 +1,22 @@
 ## 缺陷修复
 
-+ 由于对堆外内存的使用不当，导致高并发操作时对同一片内存可能发生“double free"，从而造成JVM异常，服务崩溃。
-+ XA事务漏洞：包乱序导致客户端崩溃
-+ where关键字写错时，会忽视后面的where条件，会得到错误的结果，比如select * from customer wher id=1;
++ 由于对堆外内存的使用不当，导致高并发操作时对同一片内存可能发生“double free"，从而造成JVM异常，服务崩溃。 [#4](https://github.com/actiontech/dble/issues/4)
++ XA事务漏洞：包乱序导致客户端崩溃 [#21](https://github.com/actiontech/dble/issues/21)
++ where关键字写错时，会忽视后面的where条件，会得到错误的结果，比如select * from customer wher id=1;[#126](https://github.com/actiontech/dble/issues/126)
 + 对于一些隐式分布式事务，例如insert into table values(节点1)，(节点2)；原生mycat直接下发，这样当某个节点错误时，会造成该SQL执行了一部分
-+ 权限黑名单针对同一条sql只在第一次生效。
-+ 聚合/排序的支持度非常有限，而且在很多场景下还存在结果不正确、执行异常等问题
-+ 针对between A and B语法，hash拆分算法计算出来的范围有误
-+ 开启全局表一致性检查时，对全局表的处理存在诸多问题，例如不能alter table、insert...on duplicate...时不更新时间戳、update...in ()报错等
-
-详情及其他请见 [修复列表](https://github.com/actiontech/dble/issues?q=is%3Aissue+label%3AMyCAT-issue)
++ 权限黑名单针对同一条sql只在第一次生效。[#92](https://github.com/actiontech/dble/issues/92)
++ 聚合/排序的支持度非常有限，而且在很多场景下还存在结果不正确、执行异常等问题 [#43](https://github.com/actiontech/dble/issues/43),[#31](https://github.com/actiontech/dble/issues/31),[#44](https://github.com/actiontech/dble/issues/44)
++ 针对between A and B语法，hash拆分算法计算出来的范围有误[#23](https://github.com/actiontech/dble/issues/23)
++ 开启全局表一致性检查时，对全局表的处理存在诸多问题，例如不能alter table、insert...on duplicate...时不更新时间戳、update...in ()报错等[#24](https://github.com/actiontech/dble/issues/24), [#25](https://github.com/actiontech/dble/issues/25),[#26](https://github.com/actiontech/dble/issues/26) ,[#5](https://github.com/actiontech/dble/issues/5)
++ 多值插入时，全局序列生成重复值 [#1](https://github.com/actiontech/dble/issues/1)
++ ER表在一个事务内被隔离,不能正确插入子表数据[#13](https://github.com/actiontech/dble/issues/13)
++ sharding-join结果集不正确[#17](https://github.com/actiontech/dble/issues/17)  
+详情及其他修正请见 [修复列表](https://github.com/actiontech/dble/issues?q=is%3Aissue+label%3AMyCAT-issue)
 
 ## 实现改进
 
 + 对某些标准SQL语法支持不够好的方面作了改进，例如对create table if not exists...、alter table add/drop [primary] key...等语法的支持
-+ 禁止普通用户连接管理端口进行管理操作，增强安全性
++ 禁止普通用户连接管理端口进行管理操作，增强安全性 [#56](https://github.com/actiontech/dble/issues/56)
 + 对全局序列做了如下改进
   - 删去无工程意义的本地文件方式
   - 改进数据库方式、ZK方式，使获取的序列号更加准确
@@ -33,7 +35,7 @@
 ## 功能增强
 
 + 提供了更强大的查询解析树，取代ShareJoin，使跨节点的语法支持度更广(join,union,subquery)，执行效率更高，同时聚合/排序也有了较大改进
-+ 提供科学的元数据管理机制，更好的支持show、desc等管理命令，支持不指定columns的insert语句
++ 提供科学的元数据管理机制，更好的支持show、desc等管理命令，支持不指定columns的insert语句 [#7](https://github.com/actiontech/dble/issues/7)
 + 元数据自动检查
   - 启动时对元数据进行一致性检查
   - 配置定时任务，对元数据进行一致性检查
@@ -63,6 +65,7 @@
 + 分布式事务:XA实现方式的异常处理的改进
 + 大小写敏感支持
   - 限制：需要依赖后端所有mysql结点的大小写敏感配置一致并且在mycat内正确配置。
++ 支持DUAL
 
 ## 功能裁减
 
