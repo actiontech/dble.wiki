@@ -9,7 +9,7 @@
  + 一个启动的MySQL实例  
    dble是通过连接mysql数据库实例来进行数据的存储，所以请至少准备一个正在运行的mysql实例，在此仅以一个最简单的情况举例，  
    假设您的机器上存在一个MySQL实例$url=localhost:3306,$user=test,$password=testPsw  
-   请正确配置/etc/hosts，保证此MySQL实例可以正确访问，否则之后可能会报错 "NO ROUTE TO HOST"
+   请正确配置/etc/hosts，保证此MySQL实例可以正确访问，否则之后可能会报错 "NO ROUTE TO HOST"。  
    并且在本例中需要在mysql实例中新建几个数据库:
 ```  
 create database db1;  
