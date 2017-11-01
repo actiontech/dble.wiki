@@ -394,7 +394,7 @@ join_table:
   | table_reference STRAIGHT_JOIN table_factor
   | table_reference STRAIGHT_JOIN table_factor ON conditional_expr
   | table_reference {LEFT|RIGHT} [OUTER] JOIN table_reference join_condition 
-  <del>| table_reference NATURAL [{LEFT|RIGHT} [OUTER]] JOIN table_factor</del>
+  | table_reference NATURAL [{LEFT|RIGHT} [OUTER]] JOIN table_factor
   
 join_condition:
     ON conditional_expr
