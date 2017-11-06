@@ -1,7 +1,7 @@
 # 管理端命令（for 2.17.09.0 版）  
 ## 1 select命令   
-### 1.1 select @@SESSION.AUTO\_INCREMENT
-结果：定值，永远返回1  
+### 1.1 select 系统变量    
+结果：转发给某个datahost    
 描述：无实际意义，仅为了支持驱动连接管理端时下发的上下文
 
 ### 1.2 select @@SESSION.TX\_READ\_ONLY
@@ -11,6 +11,7 @@
 ### 1.3 select @@max_allowed_packet
 结果：定值，永远返回1048576  
 描述：无实际意义，仅为了支持驱动连接管理端时下发的上下文
+
 
 # 2 set命令 
 set xxx
