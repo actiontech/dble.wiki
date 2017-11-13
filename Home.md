@@ -16,6 +16,7 @@
   - [运维配置](https://github.com/actiontech/dble/wiki/运维配置)  
 
 + dble 用户文档  
+  - [Client/Server协议支持度](https://github.com/actiontech/dble/wiki/Client-Server-Protocol)
   - [SQL语法支持文档](https://github.com/actiontech/dble/wiki/SQL语法支持)
       + [DDL](https://github.com/actiontech/dble/wiki/SQL语法支持#ddl)
       + [DML](https://github.com/actiontech/dble/wiki/SQL语法支持#dml)
