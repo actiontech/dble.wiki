@@ -1,4 +1,4 @@
-# 1. text-protocol
+# 1. Text Protocol
 ## Supported 
 * COM_INIT_DB  
 Specifies the default schema for the connection.   
