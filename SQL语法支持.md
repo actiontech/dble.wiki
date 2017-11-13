@@ -2,7 +2,7 @@
 注意：在分布式数据库中，DDL里定义的约束只能在单个数据节点上生效，跨节点无法保证。  
 以下内容中标有<del>删除线</del>的表示相对于mysql server，不支持或者未经严格测试的语法部分。 
 
-## 1）create table
+## 1）CREATE TABLE Syntax
 <pre>CREATE <del>[TEMPORARY]</del> TABLE [IF NOT EXISTS] tbl_name
     (create_definition,...)
     [table_options]
@@ -172,7 +172,7 @@ col1 varchar(20)
  ROW_FORMAT = DEFAULT;
 </pre>
   
-## 2）alter table
+## 2）ALTER TABLE Syntax
 <pre>ALTER [IGNORE] TABLE tbl_name
     [alter_specification [, alter_specification] ...]
     <del>[partition_options]</del>
@@ -242,7 +242,7 @@ alter table test drop key idx_col4;
 alter table test drop primary key;
 alter table test add primary key (id);</pre>  
   
-<h2>3）drop table</h2>
+## 3）DROP TABLE Syntax
 <pre>
 DROP TABLE [IF EXISTS]
     tbl_name [, tbl_name] ...
@@ -251,12 +251,12 @@ DROP TABLE [IF EXISTS]
 <pre>drop table if exists test cascade;
 drop table test restrict;</pre>  
   
-<h2>4）truncate table</h2>
+## 4）TRUNCATE TABLE Syntax
 <pre>TRUNCATE [TABLE] tbl_name</pre>  
 例：
 <pre>truncate table test;</pre>  
   
-<h2>5）create index</h2>
+## 5）CREATE INDEX Syntax
 <pre>CREATE [UNIQUE|FULLTEXT] INDEX index_name
     [index_type]
     ON tbl_name (index_col_name,...)
@@ -275,28 +275,28 @@ create index idx2 using hash on test(col2);
 create fulltext index idx3 on test(col4);
 create fulltext index idx4 on test(col4(10));</pre>  
   
-<h2>6）drop index</h2>
+## 6）DROP INDEX Syntax
 <pre>DROP INDEX index_name ON tbl_name</pre>  
 例：
 <pre>drop index idx1 on test;</pre>  
   
 <h1 id = "DML">DML</h1>
-<h2>1）insert</h2>
+<h2>1）INSERT Syntax</h2>
 <pre>INSERT [LOW_PRIORITY | HIGH_PRIORITY] [IGNORE] [INTO] tbl_name
     [(col_name,...)]
     <del>[PARTITION (partition_name [, partition_name] ...)]</del>
     {VALUES | VALUE} ({expr | DEFAULT},...),(...),...
        col_name=expr
         [, col_name=expr] ... ]
-    <del>[ON DUPLICATE KEY UPDATE assignment_list]</del>
- 
+    <del>[ON DUPLICATE KEY UPDATE assignment_list]</del>  
+<br/>  
 INSERT [INTO] tbl_name
     <del>[PARTITION (partition_name [, partition_name] ...)]</del>
     SET col_name={expr | DEFAULT}, ...
       col_name=expr
-        [, col_name=expr] ... ]
-
-<del>INSERT [LOW_PRIORITY | HIGH_PRIORITY] [IGNORE]
+        [, col_name=expr] ... ]  
+<br/>     
+<del>INSERT <del>[LOW_PRIORITY | HIGH_PRIORITY] [IGNORE]</del>
     [INTO] tbl_name
     [PARTITION (partition_name [, partition_name] ...)]
     [(col_name [, col_name] ...)]
@@ -310,7 +310,7 @@ insert into test set col1=4,col3='cust4';
 insert into test set col1=default,col3='cust5';
 insert into test (col1,col3) values(default,cast(now() as char));</pre>  
   
-<h2>2）update</h2>
+<h2>2）UPDATE Syntax</h2>
 <pre>
 UPDATE [LOW_PRIORITY] [IGNORE] table_reference
     SET col_name1={expr1|DEFAULT} [, col_name2={expr2|DEFAULT}] ...
@@ -323,7 +323,7 @@ UPDATE [LOW_PRIORITY] [IGNORE] table_reference
 update test set col1=col1*2 where id=2;
 update test set col1=default where id=3;</pre>  
   
-<h2>3）delete</h2>
+<h2>3）DELETE Syntax</h2>
 <pre>
 DELETE [LOW_PRIORITY] [QUICK] [IGNORE] FROM tbl_name
     <del>[PARTITION (partition_name [, partition_name] ...)]</del>
@@ -334,7 +334,7 @@ DELETE [LOW_PRIORITY] [QUICK] [IGNORE] FROM tbl_name
 例：  
 <pre>delete from test where id>5;</pre>  
   
-<h2>4）select</h2>
+<h2>4）SELECT Syntax</h2>
 <pre>
 SELECT
     [ALL | DISTINCT | DISTINCTROW ]
@@ -370,7 +370,7 @@ select id,col1,col3 from test order by id limit 2,2;
 select 1+1,'test',id,col1*1.1,now() from test limit 3;
 select current_date,current_timestamp;</pre>  
   
-<h2>5）join</h2>
+<h3>4.1）JOIN Syntax</h3>
 <pre>table_references:
     <del>escaped_table_reference [,escaped_table_reference] ... </del>
     table_reference [,table_reference] ...
@@ -407,7 +407,7 @@ select * from account right outer join user on account.userid=user.id;
 select * from account inner join user using (id);
 select * from account straight_join user on account.userid=user.id;</pre>  
   
-<h2>6）union</h2>
+<h3>4.2）UNION Syntax</h3>
 <pre>
 SELECT ...
 UNION [ALL | DISTINCT] SELECT ...
@@ -419,7 +419,7 @@ UNION [ALL | DISTINCT] SELECT ...
 (select * from account order by id limit 0,3) union (select * from account order by id limit 10,3) union (select * from account order by id limit 20,3);
 </pre>  
   
-<h2>7）subquery</h2>
+<h2>5）Subquery Syntax</h2>
 
 + Comparisons Using Subqueries  
 
@@ -435,7 +435,7 @@ select * from account where id in (select id from account where userid=1);
 select count(distinct userid) from (select * from account order by id desc limit 10) as t;
 ``` 
   
-<h2>8）load</h2>
+<h2>6）LOAD  Syntax</h2>
 <pre>
 LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL]  INFILE 'file_name'
     <del>[REPLACE | IGNORE]</del>
@@ -459,15 +459,60 @@ LOAD DATA [LOW_PRIORITY | CONCURRENT] [LOCAL]  INFILE 'file_name'
 例：  
 <pre>
 load data local infile '/tmp/acc.txt' into table account fields terminated by ',';</pre>
+
+
+<h2>7）REPLACE Syntax</h2>
+<pre>
+REPLACE <del>[LOW_PRIORITY | DELAYED] </del>
+    [INTO] tbl_name
+    <del>[PARTITION (partition_name [, partition_name] ...)]</del>
+    [(col_name [, col_name] ...)]
+    {VALUES | VALUE} (value_list) [, (value_list)] ...  
+<br/>  
+REPLACE <del>[LOW_PRIORITY | DELAYED] </del>
+    [INTO] tbl_name
+   <del> [PARTITION (partition_name [, partition_name] ...)]</del>
+    SET assignment_list  
+<br/>  
+<del> REPLACE [LOW_PRIORITY | DELAYED]
+    [INTO] tbl_name
+    [PARTITION (partition_name [, partition_name] ...)]
+    [(col_name [, col_name] ...)]
+    SELECT ... </del>
+</pre>
+例：  
+<pre>
+ REPLACE INTO test VALUES (1, 'Old', '2014-08-20 18:47:00');</pre>
+
+
 <h1 id = "DAL">DAL</h1>
-<h2>1）set</h2>
+<h2>1）SET Syntax</h2>
+<h3>1.1)SET Syntax for Variable Assignment</h3>
 <pre>
 SET variable_assignment [, variable_assignment] ...
  
 variable_assignment:
-      user_var_name = expr</pre>
+      user_var_name = expr
+    | param_name = expr
+    | local_var_name = expr
+    | [<del>GLOBAL</del> | SESSION]
+        system_var_name = expr
+    | [<del>@@global.</del> | @@session. | @@]
+        system_var_name = expr</pre>
+No support for setting these multi-variables in one SQL: `autocommit` ，`xa` ，`read only` ，`isolation_level` .  
+<h3>1.2)SET CHARACTER SET Syntax</h3>
+<pre>
+SET {CHARACTER SET | CHARSET}
+    {'charset_name' | DEFAULT} </pre>
+ 
 例：
 <pre>set names gbk;</pre>
+
+<h3>1.3)SET NAMES Syntax</h3>
+<pre>
+SET NAMES {'charset_name'
+    [COLLATE 'collation_name'] | DEFAULT}</pre>
+
 <h2>2）show</h2>
 <pre>SHOW CHARACTER SET [LIKE 'pattern' | WHERE expr]
 SHOW COLLATION [LIKE 'pattern' | WHERE expr]
@@ -505,6 +550,7 @@ SHOW GLOBAL VARIABLES;
 SHOW GLOBAL VARIABLES LIKE 'log%';
 SHOW GLOBAL VARIABLES WHERE Variable_name like 'log%' and Value="ON";
 </pre>
+
 <h1 id = "othersql">其他语句支持</h1>
 <h2>1）explain</h2>
 <pre>EXPLAIN SELECT statement</pre>
