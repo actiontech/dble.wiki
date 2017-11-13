@@ -553,12 +553,19 @@ SHOW GLOBAL VARIABLES WHERE Variable_name like 'log%' and Value="ON";
 
 <h1 id = "othersql">其他语句支持</h1>
 <h2>1）explain</h2>
+分布式执行计划
 <pre>EXPLAIN SELECT statement</pre>
+
+注意，不支持 <del> EXPLAIN  tbl_name [col_name | wild]</del>  
+请使用 DESCRIBE | DESC
+
 <h2>2）explain2</h2>
+结点执行计划
 <pre>EXPLAIN2 datanode=datanode_name sql=SELECT statement</pre>
 <h2>3）describe</h2>
 <pre>
 {DESCRIBE | DESC}
     tbl_name [col_name | wild]</pre>
+不等同于explain
 <h2>4）use</h2>
 <pre>USE db_name</pre>
