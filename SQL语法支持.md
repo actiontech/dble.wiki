@@ -1,6 +1,9 @@
 <h1 id = "DDL">DDL</h1>
-注意：在分布式数据库中，DDL里定义的约束只能在单个数据节点上生效，跨节点无法保证。  
+注：在分布式数据库中，DDL里定义的约束只能在单个数据节点上生效，跨节点无法保证。  
 以下内容中标有<del>删除线</del>的表示相对于mysql server，不支持或者未经严格测试的语法部分。 
+
+注2:事务中的DDL不保证事务被隐式提交
+
 
 ## 1）CREATE TABLE Syntax
 <pre>CREATE <del>[TEMPORARY]</del> TABLE [IF NOT EXISTS] tbl_name
