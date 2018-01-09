@@ -21,7 +21,6 @@
 |switchType|读取切换类型|否|-1 表示不自动切换<br>1 默认值，自动切换<br>2 基于MySQL主从同步的状态决定是否切换<br>3 基于 MySQL galary cluster 的切换机制|1switchType !=2在读负载均衡就不会进行读库延迟检测<br>2switchType=-1 在初始化DBpool的时候只会初始化第一个读库<br>3switchType=2 且心跳语句为show slave status的时候处理心跳返回信息将会处理从库的状态<br>4 switchType 且心跳语句为show status like 'wsrep%'处理心跳信息的时候将会对于返回的结果进行详细判断，见heartbeat|
 |slaveThreshold|读库延迟控制，延迟超过指定时间之后不进行读取|否|默认-1 无延迟|1在进行读取负载均衡的时候会根据最近一次的心跳状态以及读库和主库的延迟进行判断，如果延迟超过slaveThreshold配置，则认为此节点不适合进行读取<br>2 此配置会影响到进行读负载均衡的时候延迟检测的开启，如果slaveThreshold=-1或者switchType !=2那么就不会进行读库延迟检测|
 |tempReadHostAvailable|写库宕机之后读库是否可以提供服务|否|默认0否|1如果在进入读均衡分配的时候发现写库挂掉，就会通过配置进行判断，如果配置为1那么就会在依然存在读库中实现请求下发|
-
 |heartbeat|心跳语句|否|空|1会在Mycat服务启动时设置的心跳任务里面被使用到，用于进行mysql实例状态的判断<br>2同时如果heartbeat满足以下两种情况<br>show slave status如果Seconds_Behind_Master返回的状态有延迟，那么会被记入mysql实例的主从延迟中，影响读请求的路由分发，延迟超限只读主库<br>show status like 'wsrep%'返回状态会根据galera集群的配置信息wsrep_cluster_status=Primary、wsrep_connected=ON、wsrep_ready=ON进行判断，如果状态不正确，心跳结果就视为失败|
 |writeHost|写节点，见下writeHost|是|空|具体的物理节点配置|
 
