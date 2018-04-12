@@ -1,3 +1,5 @@
+## 本文档不再更新，新版文档请在[dble中文文档](https://github.com/actiontech/dble-docs-cn)对应分支下查看,本文档保留至4月30日。
+
 ## 缺陷修复
 
 + 由于对堆外内存的使用不当，导致高并发操作时对同一片内存可能发生“double free"，从而造成JVM异常，服务崩溃。 [#4](https://github.com/actiontech/dble/issues/4)
