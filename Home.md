@@ -1,4 +1,6 @@
 # dble 中文技术文档
+## 本文档不再更新，新版文档请在[dble中文文档](https://github.com/actiontech/dble-docs-cn)对应分支下查看,本文档保留至4月30日。
+
 ## 目录
 + dble 简介与整体架构
   - [dble简介](#dble简介)
