@@ -1,3 +1,5 @@
+## 本文档不再更新，新版文档请在[dble中文文档](https://github.com/actiontech/dble-docs-cn)对应分支下查看,本文档保留至4月30日。
+
 ## 关于dble
  + dble是一款开源Mysql中间件，与Mysql使用相同的连接协议与SQL方言。目的是实现数据在mysql数据库集群中的水平扩展
 
